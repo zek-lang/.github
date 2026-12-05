@@ -11,7 +11,7 @@
 - **Đồng thời an toàn & bất đồng bộ:** Tự động dẫn xuất `Send` / `Sync` tại thời điểm biên dịch (hỗ trợ `impl !Send`, `impl !Sync`), hàm bất đồng bộ `async fn` / `.await` / `block_on`, cùng runtime đa luồng C11/POSIX dùng *generational handle* 64-bit.
 - **Đa hình tĩnh & phân phối động:** Generics đơn hình hóa tĩnh (*static monomorphization*), `trait` / `impl`, và đối tượng trait động `dyn Trait` (`dyn_box`, `as dyn`, `ref_dyn`, `mutref_dyn`) sạch bộ nhớ dưới ASan + UBSan.
 - **Đa backend LLVM IR & WebAssembly:** Sinh mã C11, LLVM IR (`zekc emit-ll`, tối ưu LTO) và mục tiêu `wasm32-unknown-unknown` (`ZEK_TARGET=wasm32`) dùng `@llvm.wasm.trap()`.
-- **Chuỗi công cụ đồng bộ thuần Zek:** `zekc`, `keg` (`Keg.toml` / `Keg.lock`), `zekup`, `zekfmt`, `zeklint`, `zekdoc`, `zek-lsp`, `zektest`, `zekub` (kiểm định UB 18/18 ca), `zekbench`.
+- **Chuỗi công cụ đồng bộ thuần Zek:** `zekc`, `keg` (`Keg.toml` / `Keg.lock`), `zekup`, `zekfmt`, `zeklint`, `zekdoc`, `zek-lsp`, `zektest`, `zekub` (kiểm định UB 22/22 ca), `zekbench`.
 
 ---
 
