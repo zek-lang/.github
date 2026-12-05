@@ -6,12 +6,13 @@
 
 ## Điểm nổi bật của Zek `v1.0.0`
 
-- **100% Thuần Zek (*Fully Self-Hosted*):** Trình biên dịch `zekc` tự biên dịch bất động `stage2.c == stage3.c` khớp từng byte SHA-256, đi kèm trọn bộ công cụ và kiểm thử viết hoàn toàn bằng Zek.
+- **100% Thuần Zek (*Fully Self-Hosted*):** Trình biên dịch `zekc` tự biên dịch bất động `stage2.c == stage3.c` khớp từng byte SHA-256, BSS tĩnh chỉ **`16 KiB`**, đi kèm trọn bộ `44` ca kiểm thử tích hợp và công cụ viết hoàn toàn bằng Zek.
 - **An toàn bộ nhớ với NLL không GC:** Sở hữu duy nhất (*affine ownership*), di chuyển tường minh `move(...)`, mượn `borrow(...)` / `borrow_mut(...)` (`ref_*` / `mutref_*`), thời hạn phi từ vựng (**NLL** — *Non-Lexical Lifetimes*) và giải phóng tất định (*deterministic drop*) trên mọi đường thoát kể cả `?` và bẫy runtime.
-- **Đồng thời an toàn & bất đồng bộ:** Tự động dẫn xuất `Send` / `Sync` tại thời điểm biên dịch (hỗ trợ `impl !Send`, `impl !Sync`), hàm bất đồng bộ `async fn` / `.await` / `block_on`, cùng runtime đa luồng C11/POSIX dùng *generational handle* 64-bit.
+- **Số thực IEEE 754 & Kiểu vô hướng đầy đủ:** Hỗ trợ `i32`, `i64`, `u8`, `bool`, `f32`, `f64` (ép kiểu bão hòa `NaN -> 0`) đồng bộ trên cả backend C và LLVM.
+- **Đồng thời an toàn & bất đồng bộ:** Tự động dẫn xuất `Send` / `Sync` tại thời điểm biên dịch (hỗ trợ `impl !Send`, `impl !Sync`), hàm bất đồng bộ `async fn` / `.await` / `block_on`, cùng runtime đa luồng C11/POSIX dùng *generational handle* 64-bit, `std.collections.hashmap_rand` (`hm_new_random`) và `std.sync.mutex_guard` (`MutexGuard`, `mutex_with_*`).
 - **Đa hình tĩnh & phân phối động:** Generics đơn hình hóa tĩnh (*static monomorphization*), `trait` / `impl`, và đối tượng trait động `dyn Trait` (`dyn_box`, `as dyn`, `ref_dyn`, `mutref_dyn`) sạch bộ nhớ dưới ASan + UBSan.
-- **Đa backend LLVM IR & WebAssembly:** Sinh mã C11, LLVM IR (`zekc emit-ll`, tối ưu LTO) và mục tiêu `wasm32-unknown-unknown` (`ZEK_TARGET=wasm32`) dùng `@llvm.wasm.trap()`.
-- **Chuỗi công cụ đồng bộ thuần Zek:** `zekc`, `keg` (`Keg.toml` / `Keg.lock`), `zekup`, `zekfmt`, `zeklint`, `zekdoc`, `zek-lsp`, `zektest`, `zekub` (kiểm định UB 22/22 ca), `zekbench`.
+- **Đa backend C11, LLVM IR & WebAssembly:** Sinh mã C11 (hợp nhất `extern "C"` cho `{i32, i64, u8, bool, f32, f64}` + `ZEK_LINK`), LLVM IR (`zekc emit-ll`, tối ưu LTO, DWARF v4) và mục tiêu `wasm32-unknown-unknown` (`ZEK_TARGET=wasm32`) dùng `@llvm.wasm.trap()`; hiệu năng CPU modulo (`58.99 ms` vs `59.00 ms`), `Lanes8` (`18.24 ms` vs `18.49 ms`), mảng cố định (`3.91 ms` vs `3.90 ms`) và `AtomicI64` (`3.15 ms` vs `3.14 ms`) đạt ngang bằng `rustc -O3`.
+- **Chuỗi công cụ đồng bộ thuần Zek:** `zekc`, `keg` (`Keg.toml` / `Keg.lock`), `zekup`, `zekfmt`, `zeklint`, `zekdoc`, `zek-lsp`, `zektest` (`44` ca kiểm thử), `zekub` (kiểm định UB `30/30` ca: `12` compile-reject + `8` runtime trap `125` + `10` ASan/UBSan sạch), `zekbench` và `release_gate` (`15` mẫu fuzz-smoke).
 
 ---
 
